@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yvanna's Diamond Shop | Top-up Demo</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="ice-shop">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">💎</span>
+            <span>Yvanna's <strong>Diamond Shop</strong></span>
+        </a>
+
+        <a href="#packages" class="nav-link">Packages ✦</a>
+    </nav>
+
+    <main>
+        <!-- Anime Hero Banner -->
+        <section class="hero anime-hero">
+            <div class="hero-content">
+                <span class="tag">❄ MLBB TOP-UP DEMO ❄</span>
+
+                <h1>
+                    Your Magical<br>
+                    <span>Diamond World!</span>
+                </h1>
+
+                <p>
+                    Choose your favorite Diamond package
+                    and begin your cute gaming adventure. ♡
+                </p>
+
+                <a href="#packages" class="primary-link">
+                    Explore Packages ✧
+                </a>
+
+                <div class="hero-decor">
+                    <span>💎</span>
+                    <span>✦</span>
+                    <span>❄</span>
+                </div>
+            </div>
+
+            <div class="hero-art">
+                <img
+                    src="{{ url_for('static', filename='images/miku.jpg') }}"
+                    class="anime-girl"
+                    alt="Miku Anime Girl"
+                >
+
+                <div id="anime-fallback" class="anime-fallback">
+                    <span>🩵</span>
+                    <span>❄️</span>
+                    <span>💎</span>
+                    <p>Yvanna's Magical World</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demo Notice -->
+        <section class="notice">
+            <span>🩵</span>
+        </section>
+
+        <!-- Package Cards -->
+        <section class="packages-section" id="packages">
+            <div class="section-heading">
+                <span class="eyebrow">PICK YOUR MAGIC ✨</span>
+                <h2>Diamond Packages</h2>
+                <p>Choose a package that you like!</p>
+            </div>
+
+            <div class="packages-grid">
+                {% for package in packages %}
+                <article class="package-card">
+
+                    <!-- Package Image -->
+                    <div class="package-image">
+                        {% if package.name == "Weekly Pass" %}
+                            <img
+                                src="{{ url_for('static', filename='images/weeklypass.jpg') }}"
+                                alt="Weekly Pass"
+                                loading="lazy"
+                            >
+
+                        {% elif package.name == "Weekly Elite Bundle" %}
+                            <img
+                                src="{{ url_for('static', filename='images/weekly elite bundle.jpg') }}"
+                                alt="Weekly Elite Bundle"
+                                loading="lazy"
+                            >
+
+                        {% elif package.name == "Monthly Epic Bundle" %}
+                            <img
+                                src="{{ url_for('static', filename='images/monthly epic bundle.jpg') }}"
+                                alt="Monthly Elite Bundle"
+                                loading="lazy"
+                            >
+
+                        {% elif package.name == "Twilight Pass" %}
+                            <img
+                                src="{{ url_for('static', filename='images/twilight pass.jpg') }}"
+                                alt="Twilight Pass"
+                                loading="lazy"
+                            >
+
+                        {% else %}
+                            <div class="package-gem">💎</div>
+                        {% endif %}
+                    </div>
+
+                    <h3>{{ package.name }}</h3>
+
+                    <p class="package-price">
+                        {{ "{:,}".format(package.price) }} Ks
+                    </p>
+
+                    <button
+                        type="button"
+                        class="package-select"
+                        data-package-id="{{ package.id }}"
+                    >
+                        Choose Package ♡
+                    </button>
+
+                </article>
+                {% else %}
+                    <p>လောလောဆယ် Package မရှိသေးပါ။</p>
+                {% endfor %}
+            </div>
+        </section>
+
+
+
+        <!-- Order Form -->
+        <section class="order-section" id="order">
+            <div class="order-info">
+                <span class="eyebrow">LET'S GET STARTED 🩵</span>
+                <h2>Create Your Order</h2>
+                <p>
+                    Enter your game details and choose
+                    your demo payment method.
+                </p>
+
+                <div class="security-note">
+                    <span>🔒</span>
+                    <div>
+                        <strong>Keep Your Account Safe</strong>
+                        <p>
+                            Game Password နဲ့ Verification Code
+                            ကို မထည့်ပါနဲ့။
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="order-form"
+                  action="/order"
+                  method="POST"
+                  id="order-form"
+                  enctype="multipart/form-data">
+
+                <label for="package_id">💎 Diamond Package</label>
+                <select name="package_id" id="package_id" required>
+                    {% for package in packages %}
+                    <option value="{{ package.id }}"
+                        {% if loop.first %}selected{% endif %}>
+                        {{ package.name }} — {{ "{:,}".format(package.price) }} Ks
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label for="user_id">Game User ID</label>
+                <input
+                    type="text"
+                    id="user_id"
+                    name="user_id"
+                    placeholder="Enter your User ID"
+                    inputmode="numeric"
+                    maxlength="30"
+                    required
+                >
+
+                <label for="server_id">Server ID</label>
+                <input
+                    type="text"
+                    id="server_id"
+                    name="server_id"
+                    placeholder="Enter your Server ID"
+                    inputmode="numeric"
+                    maxlength="30"
+                    required
+                >
+
+                <label for="payment_method">Demo Payment Method</label>
+                <select name="payment_method"
+                        id="payment_method"
+                        required>
+                    <option value="">-- Payment Method ရွေးပါ --</option>
+                    <option value="Demo KBZPay">Demo KBZPay</option>
+                    <option value="Demo WavePay">Demo WavePay</option>
+                    <option value="Demo Cash">Demo Cash</option>
+                </select>
+
+                <!-- One QR area only -->
+                <div id="payment-qr"
+                     class="payment-qr"
+                     style="display: none;">
+
+                    <h3 id="qr-title">Payment QR</h3>
+
+                    <img
+                        id="qr-image"
+                        src="{{ url_for('static', filename='images/kbzpay_qr.png.jpg') }}"
+                        alt="Demo Payment QR"
+                    >
+
+                    <p>Demo အတွက်သာ အသုံးပြုပါ။</p>
+                </div>
+
+                <label for="payment_proof">
+                    ငွေလွှဲ Screenshot (PNG / JPG)
+                </label>
+
+                <input
+                    type="file"
+                    name="payment_proof"
+                    id="payment_proof"
+                    accept=".png,.jpg,.jpeg,image/png,image/jpeg"
+                >
+
+                <p id="form-message"
+                   class="form-message"
+                   role="alert"></p>
+
+                <button type="submit" class="submit-button">
+                    Create Demo Order →
+                </button>
+
+                <p class="form-footnote">
+                    No real payment will be processed.
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <a href="/" class="footer-logo">💎 Yvanna's Diamond Shop</a>
+       
+        <p>Not affiliated with or endorsed by Moonton.</p>
+    </footer>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const packageSelect = document.getElementById("package_id");
+        const packageButtons = document.querySelectorAll(".package-select");
+        const orderSection = document.getElementById("order");
+
+        packageButtons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                packageSelect.value = button.dataset.packageId;
+
+                packageButtons.forEach(function (item) {
+                    item.classList.remove("selected");
+                });
+
+                button.classList.add("selected");
+                orderSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            });
+        });
+
+        const paymentSelect = document.getElementById("payment_method");
+        const paymentQR = document.getElementById("payment-qr");
+        const qrImage = document.getElementById("qr-image");
+        const qrTitle = document.getElementById("qr-title");
+
+        function updatePaymentQR() {
+            const method = paymentSelect.value;
+
+            if (method === "Demo KBZPay") {
+                paymentQR.style.display = "block";
+                qrImage.src =
+                    "{{ url_for('static', filename='images/kbzpay_qr.png.jpg') }}";
+                qrImage.alt = "KBZPay Demo QR";
+                qrTitle.textContent = "KBZPay Demo QR";
+            } else if (method === "Demo WavePay") {
+                paymentQR.style.display = "block";
+                qrImage.src =
+                    "{{ url_for('static', filename='images/wavepay_qr.png.jpg') }}";
+                qrImage.alt = "WavePay Demo QR";
+                qrTitle.textContent = "WavePay Demo QR";
+            } else {
+                paymentQR.style.display = "none";
+            }
+        }
+
+        paymentSelect.addEventListener("change", updatePaymentQR);
+        updatePaymentQR();
+    });
+    </script>
+
+    <script src="{{ url_for('static', filename='script.js') }}"
+            defer></script>
+
+</body>
+</html>

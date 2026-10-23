@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History | Yvanna's Diamond Shop</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf6ff;
+            color: #29445e;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 24px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px #c5e0f2;
+        }
+
+        h1 {
+            text-align: center;
+            color: #3999d6;
+        }
+
+        input, button {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+
+        input {
+            border: 1px solid #b8dff5;
+        }
+
+        button {
+            background: #65b9ed;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .order {
+            margin-top: 18px;
+            padding: 15px;
+            background: #f0f9ff;
+            border-radius: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .error {
+            color: #d94358;
+            text-align: center;
+        }
+
+        a {
+            color: #3999d6;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>💎 My Order History</h1>
+        <p>Player ID နဲ့ Server ID ဖြည့်ပြီး Order History ကို စစ်ပါ။</p>
+
+        <form method="POST" action="/history">
+            <input
+                type="number"
+                name="user_id"
+                placeholder="Player ID"
+                min="1"
+                required
+            >
+
+            <input
+                type="number"
+                name="server_id"
+                placeholder="Server ID"
+                min="1"
+                required
+            >
+
+            <button type="submit">View My Orders ♡</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% for order in orders %}
+            <div class="order">
+                <h3>📦 Order #{{ order["id"] }}</h3>
+
+                <p>
+                    <strong>Package:</strong>
+                    {{ order["package_name"] }}
+                </p>
+
+                <p>
+                    <strong>Amount:</strong>
+                    {{ order["amount"] }} MMK
+                </p>
+
+                <p>
+                    <strong>Order Status:</strong>
+                    {{ order["status"] }}
+                </p>
+
+                <p>
+                    <strong>Payment Status:</strong>
+                    {{ order["payment_status"] }}
+                </p>
+
+                <a href="/track">Track This Order</a>
+            </div>
+        {% endfor %}
+
+        <p style="text-align:center; margin-top:25px;">
+            <a href="/">← Back to Shop</a>
+        </p>
+    </div>
+</body>
+</html>

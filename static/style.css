@@ -1,0 +1,1881 @@
+
+:root {
+    --bg: #090d1b;
+    --panel: #121a30;
+    --panel-light: #1b2744;
+    --text: #f4f6ff;
+    --muted: #a7b2cc;
+    --blue: #6ba7ff;
+    --purple: #a78bfa;
+    --border: #2c3958;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 7%;
+    background: rgba(9, 13, 27, 0.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.logo > span:last-child {
+    color: var(--blue);
+}
+
+.logo-icon {
+    margin-right: 6px;
+}
+
+.nav-link {
+    color: var(--muted);
+}
+
+.nav-link:hover {
+    color: var(--blue);
+}
+
+main {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+.hero {
+    min-height: 410px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 25px;
+    padding: 55px 0;
+}
+
+.tag,
+.eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    margin: 18px 0;
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero-content > p,
+.section-heading p,
+.order-info > p {
+    color: var(--muted);
+}
+
+.primary-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    border-radius: 9px;
+    background: linear-gradient(100deg, #438cf5, #8c65e9);
+    font-weight: bold;
+}
+
+.hero-art {
+    position: relative;
+    min-height: 260px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.diamond-glow {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: #6546d8;
+    filter: blur(75px);
+    opacity: 0.55;
+}
+
+.big-diamond {
+    position: relative;
+    font-size: clamp(100px, 18vw, 160px);
+    filter: drop-shadow(0 0 30px #678aff);
+    animation: float 3s ease-in-out infinite;
+}
+
+.spark {
+    position: absolute;
+    color: #b8d8ff;
+    font-size: 28px;
+}
+
+.spark-one {
+    top: 35px;
+    right: 18%;
+}
+
+.spark-two {
+    bottom: 45px;
+    left: 15%;
+}
+
+.spark-three {
+    top: 55%;
+    right: 8%;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 18px;
+    margin: 10px 0 65px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--panel);
+}
+
+.notice p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.packages-section {
+    padding-bottom: 70px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2,
+.order-info h2 {
+    margin: 8px 0;
+    font-size: 30px;
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.package-card {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--panel);
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.package-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue);
+}
+
+.package-card.selected {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 1px var(--purple);
+    background: #191c39;
+}
+
+.package-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.diamond-icon {
+    font-size: 30px;
+}
+
+.popular {
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: #433779;
+    color: #ddd0ff;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.package-card h3 {
+    margin: 15px 0 0;
+    font-size: 28px;
+}
+
+.diamond-label {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.package-price {
+    margin-top: 18px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.package-price span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.select-button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel-light);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.selected .select-button {
+    background: #51418a;
+    border-color: var(--purple);
+}
+
+.order-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 35px;
+    padding: 35px;
+    margin-bottom: 70px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--panel);
+}
+
+.order-info {
+    padding-top: 15px;
+}
+
+.security-note {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #0d1427;
+}
+
+.security-note strong {
+    font-size: 14px;
+}
+
+.security-note p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.order-form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.order-form input,
+.order-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: #0b1224;
+    color: var(--text);
+}
+
+.order-form input:focus,
+.order-form select:focus {
+    border-color: var(--blue);
+}
+
+.submit-button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(100deg, #438cf5, #8c65e9);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    filter: brightness(1.12);
+}
+
+.form-message {
+    color: #ffb4b4;
+    font-size: 13px;
+}
+
+.form-footnote {
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+footer {
+    padding: 30px 15px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+.footer-logo {
+    font-weight: bold;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 850px) {
+    .packages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        grid-template-columns: 1fr 0.7fr;
+    }
+
+    .order-section {
+        gap: 20px;
+        padding: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 92%;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 35px 0;
+    }
+
+    .hero-art {
+        min-height: 180px;
+    }
+
+    .big-diamond {
+        font-size: 115px;
+    }
+
+    .notice {
+        margin-bottom: 45px;
+    }
+
+    .packages-grid {
+        gap: 12px;
+    }
+
+    .package-card {
+        padding: 14px;
+    }
+
+    .package-card h3 {
+        font-size: 23px;
+    }
+
+    .package-price {
+        font-size: 17px;
+    }
+
+    .order-section {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+}
+
+.success-page {
+    min-height: 80vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+}
+
+.success-card {
+    width: min(480px, 100%);
+    padding: 35px 25px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--panel);
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #174b3c;
+    color: #9cf2d2;
+    font-size: 35px;
+}
+
+.success-card h1 {
+    margin: 10px 0;
+}
+
+.success-card > p {
+    color: var(--muted);
+}
+
+.order-number {
+    margin: 22px 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #0b1224;
+    font-weight: bold;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.topbar-actions form {
+    margin: 0;
+}
+
+.logout-btn {
+    padding: 10px 16px;
+    border: 1px solid #a78bfa;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #6d28d9;
+}
+
+
+/* Admin Package Input Fix */
+input[type="number"],
+input[type="text"] {
+    color: #222 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #999 !important;
+    padding: 8px !important;
+    font-size: 16px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    -webkit-text-fill-color: #222 !important;
+}
+
+/* Fix Admin Package Inputs */
+input[type="number"],
+input[type="text"] {
+    color: #000000 !important;
+    background: #ffffff !important;
+    -webkit-text-fill-color: #000000 !important;
+    caret-color: #000000 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    user-select: text !important;
+    font-size: 16px !important;
+    position: relative;
+    z-index: 10;
+}
+
+input[type="number"],
+input[type="text"] {
+    width: 120px;
+    padding: 8px;
+    color: #111 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #888;
+    border-radius: 5px;
+    font-size: 16px;
+    opacity: 1;
+    pointer-events: auto;
+    user-select: text;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   YVANNA'S DIAMOND SHOP
+   ICE BLUE + WHITE FANTASY ANGEL THEME
+======================================== */
+
+.ice-shop {
+    --bg: #f4fbff;
+    --panel: #ffffff;
+    --panel-light: #eaf7ff;
+    --text: #24415d;
+    --muted: #718da5;
+    --blue: #61bde9;
+    --purple: #a5c9ff;
+    --border: #d7edfa;
+
+    background:
+        radial-gradient(ellipse at 10% 5%, #e0f5ff 0, transparent 35%),
+        linear-gradient(180deg, #f9fdff, #eef8ff);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.ice-shop .navbar {
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid #dceffc;
+    box-shadow: 0 4px 22px rgba(93, 169, 213, 0.08);
+}
+
+.ice-shop .logo {
+    color: #3b719d;
+}
+
+.ice-shop .logo > span:last-child {
+    color: #55aee0;
+}
+
+.ice-shop .nav-link {
+    color: #527e9d;
+    font-weight: bold;
+}
+
+.ice-shop .nav-link:hover {
+    color: #209bd6;
+}
+
+/* ANIME HERO BANNER */
+
+.ice-shop .anime-hero {
+    position: relative;
+    isolation: isolate;
+    grid-template-columns: 1.05fr 0.95fr;
+    min-height: 440px;
+    margin-top: 28px;
+    padding: 38px 42px;
+    overflow: hidden;
+    border: 1px solid #d7edff;
+    border-radius: 30px;
+    background:
+        radial-gradient(circle at 78% 35%,
+            rgba(255,255,255,0.98), transparent 25%),
+        linear-gradient(125deg, #ffffff 5%, #e6f7ff 55%, #c8e9ff);
+    box-shadow: 0 18px 45px rgba(97, 174, 220, 0.15);
+}
+
+.ice-shop .anime-hero::before {
+    content: "✧  ❄  ✦";
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: #80c8ef;
+    font-size: 24px;
+    letter-spacing: 12px;
+    pointer-events: none;
+}
+
+.ice-shop .hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.ice-shop .tag,
+.ice-shop .eyebrow {
+    color: #3a9ccc;
+}
+
+.ice-shop .tag {
+    display: inline-block;
+    padding: 8px 13px;
+    border: 1px solid #c9eafa;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.8);
+    letter-spacing: 1px;
+}
+
+.ice-shop .hero h1 {
+    color: #315e83;
+    font-size: clamp(34px, 4vw, 52px);
+    letter-spacing: -1px;
+}
+
+.ice-shop .hero h1 span {
+    color: #46a9df;
+    text-shadow: 0 5px 18px rgba(89, 184, 231, 0.18);
+}
+
+.ice-shop .hero-content > p {
+    max-width: 430px;
+    color: #6a8ba5;
+    line-height: 1.9;
+}
+
+.ice-shop .primary-link,
+.ice-shop .submit-button {
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 30px;
+    background: linear-gradient(110deg, #75d0f0, #83aef9);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(95, 173, 224, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ice-shop .primary-link {
+    padding: 13px 22px;
+}
+
+.ice-shop .primary-link:hover,
+.ice-shop .submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(95, 173, 224, 0.3);
+}
+
+/* ANIME IMAGE */
+
+.ice-shop .hero-art {
+    position: relative;
+    min-height: 330px;
+    border-radius: 25px;
+    background: radial-gradient(
+        circle,
+        rgba(255,255,255,0.85),
+        rgba(194,232,255,0.12) 68%,
+        transparent 72%
+    );
+}
+
+.ice-shop .anime-girl {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 350px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 18px rgba(74, 157, 211, 0.2));
+    animation: angel-float 4s ease-in-out infinite;
+}
+
+.ice-shop .anime-fallback {
+    display: none;
+    text-align: center;
+    color: #58aee0;
+}
+
+.ice-shop .anime-fallback span {
+    display: inline-block;
+    margin: 30px 5px 0;
+    font-size: 65px;
+    animation: angel-float 3s ease-in-out infinite;
+}
+
+.ice-shop .anime-fallback p {
+    font-weight: bold;
+}
+
+@keyframes angel-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+/* NOTICE */
+
+.ice-shop .notice {
+    margin: 24px 0 55px;
+    border-color: #d5edfa;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.85);
+    box-shadow: 0 6px 22px rgba(92, 167, 210, 0.06);
+}
+
+.ice-shop .notice p {
+    color: #6d8ba2;
+}
+
+/* PACKAGE CARDS */
+
+.ice-shop .packages-section {
+    padding-bottom: 75px;
+}
+
+.ice-shop .section-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.ice-shop .section-heading h2,
+.ice-shop .order-info h2 {
+    color: #315f82;
+}
+
+.ice-shop .section-heading p {
+    color: #7995aa;
+}
+
+.ice-shop .packages-grid {
+    gap: 20px;
+}
+
+.ice-shop .package-card {
+    position: relative;
+    overflow: hidden;
+    padding: 24px 18px;
+    border: 1px solid #d8edf9;
+    border-radius: 23px;
+    background: linear-gradient(160deg, #ffffff, #f1faff);
+    box-shadow: 0 8px 24px rgba(91, 163, 205, 0.08);
+    transition: transform 0.25s, box-shadow 0.25s,
+                border-color 0.25s;
+}
+
+.ice-shop .package-card::before {
+    content: "✧";
+    position: absolute;
+    top: 9px;
+    right: 14px;
+    color: #9bd9f5;
+    font-size: 24px;
+}
+
+.ice-shop .package-card:hover {
+    transform: translateY(-6px);
+    border-color: #8fd2f2;
+    box-shadow: 0 15px 30px rgba(91, 163, 205, 0.16);
+}
+
+.ice-shop .package-card.selected {
+    border: 2px solid #69bfea;
+    background: linear-gradient(145deg, #ffffff, #e7f7ff);
+    box-shadow: 0 0 0 4px rgba(105, 191, 234, 0.12);
+}
+
+.ice-shop .package-gem {
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 14px;
+    border: 1px solid #d6effc;
+    border-radius: 21px;
+    background: linear-gradient(145deg, #ffffff, #dff4ff);
+    font-size: 34px;
+    box-shadow: 0 5px 14px rgba(92, 175, 220, 0.12);
+}
+
+.ice-shop .package-card h3 {
+    margin: 10px 0;
+    color: #416d90;
+    font-size: 17px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.ice-shop .package-price {
+    margin: 12px 0;
+    color: #269bd0;
+    font-size: 21px;
+    text-align: center;
+}
+
+.ice-shop .package-select {
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px 8px;
+    border: 1px solid #cce9f9;
+    border-radius: 22px;
+    background: #eaf7ff;
+    color: #438ab4;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.ice-shop .package-select:hover,
+.ice-shop .package-select.selected {
+    border-color: #75c6ec;
+    background: linear-gradient(100deg, #9cdef6, #b7d2ff);
+    color: #ffffff;
+}
+
+/* ORDER FORM */
+
+.ice-shop .order-section {
+    border: 1px solid #d9edfa;
+    border-radius: 27px;
+    background: linear-gradient(135deg, #ffffff, #edf8ff);
+    box-shadow: 0 14px 35px rgba(89, 164, 207, 0.1);
+}
+
+.ice-shop .order-info {
+    color: #315f82;
+}
+
+.ice-shop .order-info > p {
+    color: #718da5;
+}
+
+.ice-shop .security-note {
+    border-color: #d6ebf8;
+    border-radius: 16px;
+    background: #f5fbff;
+}
+
+.ice-shop .security-note strong {
+    color: #416f91;
+}
+
+.ice-shop .security-note p {
+    color: #718da5;
+}
+
+.ice-shop .order-form label {
+    color: #476d89;
+}
+
+.ice-shop .order-form input,
+.ice-shop .order-form select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #cfe6f5 !important;
+    border-radius: 12px;
+    background: #ffffff !important;
+    color: #31536e !important;
+    -webkit-text-fill-color: #31536e !important;
+    caret-color: #31536e !important;
+    font-size: 15px;
+}
+
+.ice-shop .order-form input:focus,
+.ice-shop .order-form select:focus {
+    border-color: #65bce8 !important;
+    outline: 3px solid rgba(101, 188, 232, 0.15);
+}
+
+.ice-shop .order-form input[type="file"] {
+    padding: 10px;
+    font-size: 13px;
+}
+
+.ice-shop .payment-qr {
+    margin-top: 18px;
+    padding: 20px;
+    border: 1px dashed #9bd4f1;
+    border-radius: 20px;
+    background: #f4fbff;
+}
+
+.ice-shop .payment-qr h3 {
+    color: #398fbd;
+}
+
+.ice-shop .payment-qr img {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    margin: 12px auto;
+    border: 5px solid #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(77, 143, 183, 0.12);
+}
+
+.ice-shop .payment-qr p,
+.ice-shop .form-footnote {
+    color: #7793a9;
+    font-size: 12px;
+}
+
+.ice-shop .form-message {
+    color: #d65e78;
+}
+
+.ice-shop .submit-button {
+    padding: 14px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+.ice-shop footer {
+    border-top: 1px solid #d9edf9;
+    background: rgba(255,255,255,0.75);
+}
+
+.ice-shop .footer-logo {
+    color: #428db9;
+}
+
+.ice-shop footer p {
+    color: #829caf;
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+    .ice-shop .anime-hero {
+        padding: 30px 24px;
+    }
+
+    .ice-shop .anime-girl {
+        height: 290px;
+    }
+}
+
+@media (max-width: 600px) {
+    .ice-shop .navbar {
+        padding: 14px 4%;
+    }
+
+    .ice-shop .logo {
+        font-size: 15px;
+    }
+
+    .ice-shop .anime-hero {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: 28px 20px 20px;
+        border-radius: 23px;
+        text-align: center;
+    }
+
+    .ice-shop .hero h1 {
+        font-size: 36px;
+    }
+
+    .ice-shop .hero-content > p {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .ice-shop .hero-art {
+        min-height: 230px;
+    }
+
+    .ice-shop .anime-girl {
+        height: 250px;
+    }
+
+    .ice-shop .packages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .ice-shop .package-card {
+        padding: 18px 11px;
+        border-radius: 19px;
+    }
+
+    .ice-shop .package-gem {
+        width: 52px;
+        height: 52px;
+        font-size: 29px;
+    }
+
+    .ice-shop .package-card h3 {
+        font-size: 15px;
+    }
+
+    .ice-shop .package-price {
+        font-size: 17px;
+    }
+
+    .ice-shop .package-select {
+        font-size: 12px;
+    }
+
+    .ice-shop .order-section {
+        gap: 15px;
+        padding: 19px;
+        border-radius: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ice-shop .anime-girl,
+    .ice-shop .anime-fallback span {
+        animation: none;
+    }
+
+    .ice-shop *,
+    .ice-shop *::before,
+    .ice-shop *::after {
+        scroll-behavior: auto;
+        transition-duration: 0.01ms;
+    }
+}
+
+/* ===== Yvanna Diamond Package Cards ===== */
+
+.ice-shop .packages-section {
+    padding: 55px 6%;
+}
+
+.ice-shop .section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.ice-shop .section-heading h2 {
+    color: #438fc4;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.ice-shop .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.ice-shop .package-card {
+    position: relative;
+    padding: 25px 18px;
+    text-align: center;
+    background: linear-gradient(160deg, #ffffff, #f0f9ff);
+    border: 2px solid #d5efff;
+    border-radius: 24px;
+    box-shadow: 0 8px 22px rgba(87, 170, 220, 0.12);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.ice-shop .package-card:hover {
+    transform: translateY(-7px);
+    border-color: #83cdf5;
+    box-shadow: 0 14px 28px rgba(87, 170, 220, 0.22);
+}
+
+.ice-shop .package-card.selected {
+    border-color: #51b7ed;
+    background: linear-gradient(160deg, #ffffff, #e5f6ff);
+    box-shadow: 0 0 0 4px rgba(81, 183, 237, 0.15);
+}
+
+.ice-shop .package-gem {
+    font-size: 42px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 4px 5px rgba(76, 167, 220, 0.2));
+}
+
+.ice-shop .package-card h3 {
+    color: #347cae;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.ice-shop .package-price {
+    color: #f08bb5;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 12px 0 18px;
+}
+
+.ice-shop .package-select {
+    width: 100%;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #8bd8fa, #a9bfff);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease,
+                filter 0.2s ease;
+}
+
+.ice-shop .package-select:hover {
+    transform: scale(1.03);
+    filter: brightness(1.04);
+}
+
+.ice-shop .package-select.selected {
+    background: linear-gradient(135deg, #63c8ee, #829cf4);
+}
+
+/* Mobile / Tablet */
+@media (max-width: 900px) {
+    .ice-shop .packages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ice-shop .packages-section {
+        padding: 35px 4%;
+    }
+
+    .ice-shop .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .ice-shop .package-card {
+        padding: 18px 12px;
+        border-radius: 18px;
+    }
+
+    .ice-shop .package-gem {
+        font-size: 34px;
+    }
+
+    .ice-shop .package-card h3 {
+        font-size: 15px;
+    }
+
+    .ice-shop .package-price {
+        font-size: 16px;
+    }
+}
+
+/* ===== Yvanna Order Form Design ===== */
+
+.ice-shop .order-section {
+    max-width: 760px;
+    margin: 35px auto;
+    padding: 32px 24px;
+    background: linear-gradient(145deg, #ffffff, #eff9ff);
+    border: 2px solid #d8efff;
+    border-radius: 26px;
+    box-shadow: 0 12px 30px rgba(83, 165, 215, 0.14);
+}
+
+.ice-shop .order-section h2 {
+    text-align: center;
+    color: #438fc4;
+    margin-bottom: 24px;
+}
+
+.ice-shop .order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.ice-shop .order-form label {
+    display: block;
+    margin-bottom: 7px;
+    color: #426b89;
+    font-weight: 700;
+}
+
+.ice-shop .order-form input[type="text"],
+.ice-shop .order-form input[type="number"],
+.ice-shop .order-form input[type="file"],
+.ice-shop .order-form select {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    box-sizing: border-box;
+    border: 1.5px solid #cce7f8;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #294b66;
+    font-size: 15px;
+    outline: none;
+}
+
+.ice-shop .order-form input:focus,
+.ice-shop .order-form select:focus {
+    border-color: #6cc4ef;
+    box-shadow: 0 0 0 3px rgba(108, 196, 239, 0.16);
+}
+
+.ice-shop .order-form button[type="submit"] {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #72cef1, #9eafff);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.ice-shop .order-form button[type="submit"]:hover {
+    transform: translateY(-2px);
+}
+
+.ice-shop .payment-qr {
+    margin: 10px auto;
+    padding: 18px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed #a9d9f5;
+    border-radius: 18px;
+}
+
+.ice-shop #qr-image {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    margin: 12px auto;
+    border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+    .ice-shop .order-section {
+        margin: 20px 12px;
+        padding: 24px 16px;
+    }
+}
+
+/* ===== Yvanna's Diamond Shop Responsive Design ===== */
+
+/* ပုံနဲ့ Input တွေ မျက်နှာပြင်ထက် မကျော်စေရန် */
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+input,
+select,
+textarea,
+button {
+    max-width: 100%;
+}
+
+/* Tablet နှင့် ဖုန်း */
+@media screen and (max-width: 768px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .ice-shop {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .anime-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+        padding: 28px 16px;
+    }
+
+    .anime-hero > *,
+    .hero-art {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .hero-art img {
+        display: block;
+        width: 100%;
+        max-width: 300px;
+        max-height: 340px;
+        object-fit: contain;
+        margin: 0 auto;
+    }
+
+    /* Package Cards */
+    .package-grid,
+    .packages-grid,
+    .package-cards,
+    .packages-container,
+    .products-grid,
+    .diamond-packages {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+    }
+
+    .package-card,
+    .package-item,
+    .product-card {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Order Form */
+    form {
+        max-width: 100%;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    button {
+        min-height: 44px;
+        cursor: pointer;
+    }
+
+    /* QR Image */
+    #payment-qr,
+    #qr-image {
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    /* Main Sections */
+    .container,
+    .section,
+    .order-form,
+    .order-section {
+        max-width: 100%;
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    /* Navigation */
+    nav {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+/* ဖုန်းအသေးများ */
+@media screen and (max-width: 420px) {
+
+    .anime-hero {
+        padding: 22px 12px;
+    }
+
+    .anime-hero h1 {
+        font-size: clamp(24px, 7vw, 32px);
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .anime-hero p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .hero-art img {
+        max-width: 240px;
+        max-height: 280px;
+    }
+
+    .package-grid,
+    .packages-grid,
+    .package-cards,
+    .packages-container,
+    .products-grid,
+    .diamond-packages {
+        gap: 8px;
+    }
+
+    .package-card,
+    .package-item,
+    .product-card {
+        padding: 9px;
+        border-radius: 14px;
+    }
+
+    .package-card button,
+    .package-item button,
+    .product-card button {
+        width: 100%;
+        padding: 10px 6px;
+        font-size: 13px;
+        white-space: normal;
+    }
+}
+
+/* MLBB Package Images */
+.package-image {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.package-image img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.package-card:hover .package-image img {
+    transform: scale(1.06);
+}
+
+/* ===== Responsive Design ===== */
+
+/* အားလုံးမှာ အရွယ်အစား မလွန်အောင် */
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Tablet */
+@media screen and (max-width: 900px) {
+    .packages-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .package-card {
+        min-width: 0;
+    }
+
+    .package-card img {
+        width: 100%;
+        object-fit: contain;
+    }
+}
+
+/* Phone */
+@media screen and (max-width: 600px) {
+    body {
+        font-size: 14px;
+    }
+
+    .packages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .package-card {
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    .package-card h3 {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .package-price {
+        font-size: 14px;
+    }
+
+    .package-select {
+        width: 100%;
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+        max-width: 100%;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+}
+
+/* ဖုန်းအသေးများ */
+@media screen and (max-width: 360px) {
+    .packages-grid {
+        gap: 8px;
+        padding: 6px;
+    }
+
+    .package-card {
+        padding: 8px;
+    }
+
+    .package-card h3 {
+        font-size: 12px;
+    }
+
+    .package-price {
+        font-size: 12px;
+    }
+}
+
+/* =====================================
+   YVANNA'S DIAMOND SHOP
+   FINAL RESPONSIVE FIX
+===================================== */
+
+/* Prevent horizontal overflow */
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.ice-shop,
+.ice-shop main {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.ice-shop img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Tablet */
+@media screen and (min-width: 601px) and (max-width: 900px) {
+
+    .ice-shop main {
+        width: 92%;
+    }
+
+    .ice-shop .packages-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .ice-shop .package-card {
+        min-width: 0;
+        padding: 18px 12px;
+    }
+
+    .ice-shop .package-card h3 {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .ice-shop .package-price {
+        font-size: 17px;
+        overflow-wrap: anywhere;
+    }
+
+    .ice-shop .anime-hero {
+        grid-template-columns: 1fr 0.8fr;
+        padding: 26px 20px;
+    }
+
+    .ice-shop .anime-girl {
+        max-width: 100%;
+        height: 260px;
+    }
+
+    .ice-shop .order-section {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        padding: 22px;
+    }
+}
+
+/* Mobile phones */
+@media screen and (max-width: 600px) {
+
+    .ice-shop main {
+        width: 94%;
+        margin-inline: auto;
+    }
+
+    /* Navigation */
+    .ice-shop .navbar {
+        position: sticky;
+        top: 0;
+        padding: 12px 4%;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .ice-shop .logo {
+        font-size: clamp(13px, 3.8vw, 16px);
+        overflow-wrap: anywhere;
+    }
+
+    .ice-shop .topbar-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .ice-shop .nav-link {
+        font-size: 13px;
+    }
+
+    /* Anime Hero */
+    .ice-shop .anime-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        min-height: 0;
+        margin-top: 16px;
+        padding: 25px 14px 15px;
+        border-radius: 22px;
+        text-align: center;
+    }
+
+    .ice-shop .hero h1 {
+        font-size: clamp(27px, 7vw, 36px);
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .ice-shop .hero-content > p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .ice-shop .hero-art {
+        min-height: 0;
+        padding: 8px 0;
+    }
+
+    .ice-shop .anime-girl {
+        width: 100%;
+        max-width: 250px;
+        height: 230px;
+        object-fit: contain;
+    }
+
+    /* Notice */
+    .ice-shop .notice {
+        align-items: flex-start;
+        gap: 9px;
+        margin: 18px 0 35px;
+        padding: 12px;
+    }
+
+    .ice-shop .notice p {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Diamond Packages */
+    .ice-shop .packages-section {
+        padding: 30px 0 40px;
+    }
+
+    .ice-shop .section-heading {
+        margin-bottom: 22px;
+    }
+
+    .ice-shop .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .ice-shop .packages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 0;
+    }
+
+    .ice-shop .package-card {
+        min-width: 0;
+        padding: 15px 9px;
+        border-radius: 17px;
+    }
+
+    .ice-shop .package-gem {
+        width: 46px;
+        height: 46px;
+        margin: 0 auto 10px;
+        border-radius: 15px;
+        font-size: 27px;
+    }
+
+    .ice-shop .package-image img {
+        width: 82px;
+        height: 82px;
+        object-fit: contain;
+    }
+
+    .ice-shop .package-card h3 {
+        font-size: 14px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .ice-shop .diamond-label {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .ice-shop .package-price {
+        margin: 10px 0;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .ice-shop .package-select {
+        min-height: 42px;
+        padding: 9px 5px;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Order Form */
+    .ice-shop .order-section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        gap: 15px;
+        margin: 20px auto 40px;
+        padding: 20px 14px;
+        border-radius: 20px;
+    }
+
+    .ice-shop .order-info {
+        padding-top: 0;
+    }
+
+    .ice-shop .order-info h2 {
+        font-size: 24px;
+        overflow-wrap: anywhere;
+    }
+
+    .ice-shop .order-form {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .ice-shop .order-form input,
+    .ice-shop .order-form select,
+    .ice-shop .order-form textarea {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        min-height: 46px;
+        font-size: 16px;
+    }
+
+    .ice-shop .order-form input[type="file"] {
+        min-height: 0;
+        padding: 10px 6px;
+        font-size: 13px;
+    }
+
+    .ice-shop .order-form button[type="submit"] {
+        min-height: 48px;
+        font-size: 15px;
+    }
+
+    /* Payment QR */
+    .ice-shop .payment-qr {
+        width: 100%;
+        min-width: 0;
+        padding: 14px 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .ice-shop .payment-qr img,
+    .ice-shop #qr-image {
+        width: 200px;
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    /* Footer */
+    .ice-shop footer {
+        padding: 25px 12px;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Extra-small phones */
+@media screen and (max-width: 360px) {
+
+    .ice-shop .packages-grid {
+        gap: 8px;
+    }
+
+    .ice-shop .package-card {
+        padding: 12px 7px;
+    }
+
+    .ice-shop .package-card h3 {
+        font-size: 13px;
+    }
+
+    .ice-shop .package-price {
+        font-size: 14px;
+    }
+
+    .ice-shop .package-select {
+        font-size: 11px;
+    }
+
+    .ice-shop .order-section {
+        padding: 16px 10px;
+    }
+}
+

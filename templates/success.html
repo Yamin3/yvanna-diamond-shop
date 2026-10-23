@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Created | ML Diamond Shop</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="success-page">
+        <div class="success-card">
+            <div class="success-icon">✓</div>
+
+            <span class="eyebrow">DEMO ORDER</span>
+            <h1>Order Created!</h1>
+
+            <p>
+                သင့် Demo Order ကို Database ထဲမှာ
+                သိမ်းဆည်းပြီးပါပြီ။
+            </p>
+
+            <div class="order-number">
+                Order ID: #{{ order_id }}
+            </div>
+
+           <p>Payment Method: {{ payment_method }}</p>
+           <p>Demo Payment Status: {{ payment_status }}</p>
+           <p><small>Demo only — no real payment was made.</small></p>
+
+            <p class="form-footnote">
+                ဤစာမျက်နှာသည် Demo အတွက်သာ ဖြစ်သည်။
+                Payment လုပ်ပြီးကြောင်း သို့မဟုတ်
+                Diamonds ပို့ပြီးကြောင်း မဆိုလိုပါ။
+            </p>
+
+            <a href="/" class="primary-link">← Back to Shop</a>
+        </div>
+    </main>
+</body>
+</html>

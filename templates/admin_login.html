@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Yvanna's Diamond Shop</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+        :root { --blue:#5aa7f8; --deep:#4774d6; --purple:#b99cff; --ink:#36558c; }
+        * { box-sizing:border-box; }
+        body {
+            margin:0; min-height:100vh; font-family:'Nunito',Arial,sans-serif; color:var(--ink);
+            background:linear-gradient(135deg,#b7dcff 0%,#e8edff 48%,#f7efff 100%);
+            display:flex; align-items:center; justify-content:center; padding:28px; overflow-x:hidden;
+        }
+        body::before, body::after {
+            content:"✧  ✦  ⋆  💎  ✧"; position:fixed; color:#fff; opacity:.65;
+            font-size:25px; letter-spacing:20px; pointer-events:none;
+        }
+        body::before { top:8%; left:4%; transform:rotate(-12deg); }
+        body::after { bottom:8%; right:3%; transform:rotate(10deg); }
+        .shell {
+            width:min(1050px,100%); min-height:620px; display:grid; grid-template-columns:1fr .9fr;
+            border:1px solid rgba(255,255,255,.8); border-radius:30px; overflow:hidden;
+            background:rgba(255,255,255,.38); box-shadow:0 24px 70px rgba(74,125,202,.22);
+            backdrop-filter:blur(14px);
+        }
+        .intro {
+            padding:48px 42px 34px; position:relative; display:flex; flex-direction:column;
+            justify-content:space-between; background:linear-gradient(145deg,rgba(104,177,255,.34),rgba(214,222,255,.22));
+        }
+        .brand { font-size:14px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:#fff; }
+        .brand-mark { font-size:32px; margin-right:9px; vertical-align:middle; }
+        h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(36px,4vw,53px); line-height:1.12; margin:55px 0 14px; color:#fff; text-shadow:0 3px 18px #7aa9ec66; }
+        .intro p { max-width:340px; line-height:1.8; color:#fff; font-size:16px; }
+        .girl { text-align:center; font-size:clamp(90px,14vw,165px); line-height:1.2; filter:drop-shadow(0 12px 15px #5b9de833); margin:12px 0; }
+        .features { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+        .feature { padding:13px 8px; text-align:center; border:1px solid #ffffff9c; border-radius:16px; background:#ffffff70; font-size:12px; font-weight:800; color:#527fc7; }
+        .feature span { display:block; font-size:22px; margin-bottom:5px; }
+        .panel { display:flex; align-items:center; justify-content:center; padding:38px; background:rgba(255,255,255,.82); }
+        .login { width:100%; max-width:370px; }
+        .gem { text-align:center; font-size:39px; color:var(--blue); }
+        h2 { font-family:'Playfair Display',Georgia,serif; font-size:37px; text-align:center; margin:8px 0 5px; color:#4775d5; }
+        .subtitle { text-align:center; color:#6c8fca; margin:0 0 28px; font-size:14px; }
+        label { display:block; font-weight:800; font-size:13px; margin:17px 0 7px; color:#5876ad; }
+        .input-wrap { display:flex; align-items:center; gap:10px; border:2px solid #d6e4ff; border-radius:14px; padding:0 14px; background:#f8fbff; transition:.2s; }
+        .input-wrap:focus-within { border-color:#80b9ff; box-shadow:0 0 0 4px #a9d2ff35; }
+        .input-wrap span { font-size:19px; }
+        input { min-width:0; width:100%; height:51px; border:0; outline:0; background:transparent; color:#36558c; font:inherit; }
+        input::placeholder { color:#9aaed0; }
+        .submit { width:100%; margin-top:25px; border:0; border-radius:15px; padding:15px 18px; color:white; font:800 16px 'Nunito',sans-serif; cursor:pointer; background:linear-gradient(100deg,#4daef5,#8d9cff 65%,#bf91f5); box-shadow:0 10px 22px #76aaf44a; transition:transform .2s,box-shadow .2s; }
+        .submit:hover { transform:translateY(-2px); box-shadow:0 14px 26px #76aaf466; }
+        .back { display:block; text-align:center; margin-top:20px; color:#638ed4; text-decoration:none; font-size:14px; font-weight:800; }
+        .back:hover { color:#3e6fc9; }
+        .note { margin-top:27px; text-align:center; color:#91a9d1; font-size:12px; }
+        .error { border:1px solid #ffc5d3; border-radius:12px; background:#fff2f5; color:#bd5571; padding:10px 12px; font-size:13px; margin-bottom:14px; }
+        @media (max-width:760px) {
+            body { padding:14px; }
+            .shell { grid-template-columns:1fr; max-width:460px; min-height:0; }
+            .intro { padding:26px 25px 22px; text-align:center; }
+            h1 { margin:24px 0 8px; font-size:35px; }
+            .intro p { margin:0 auto; font-size:14px; }
+            .girl { font-size:76px; margin:4px 0; }
+            .features { margin-top:12px; }
+            .feature { font-size:10px; padding:10px 4px; }
+            .feature span { font-size:18px; }
+            .panel { padding:30px 25px; }
+            h2 { font-size:32px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <section class="intro">
+            <div>
+                <div class="brand"><span class="brand-mark">♕💎</span> Yvanna's Diamond Shop</div>
+                <h1>Welcome<br>Back, Admin!</h1>
+                <p>Manage your diamond shop with a little sparkle. Please sign in to open your dashboard.</p>
+            </div>
+            <div>
+                <div class="girl" aria-label="diamond mascot">🩵👑</div>
+                <div class="features">
+                    <div class="feature"><span>💎</span>Diamond Shop</div>
+                    <div class="feature"><span>🛡️</span>Demo Payment</div>
+                    <div class="feature"><span>✨</span>Order Control</div>
+                </div>
+            </div>
+        </section>
+        <section class="panel">
+           <form class="login" method="POST" action="{{ url_for('admin_login') }}">
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <div class="gem">♢</div>
+    <h2>Admin Login</h2>
+    <p class="subtitle">Yvanna's Diamond Shop</p>
+
+    
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="error">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <label for="username">Username</label>
+                <div class="input-wrap"><span>👤</span><input id="username" name="username" type="text" placeholder="Enter your username" autocomplete="username" required></div>
+
+                <label for="password">Password</label>
+                <div class="input-wrap"><span>🔒</span><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+
+                <button class="submit" type="submit">♛ &nbsp; Login to Dashboard &nbsp; →</button>
+                <a class="back" href="{{ url_for('index') }}">⌂ &nbsp; Back to Shop</a>
+                <div class="note">✧ Fast • Safe • Trusted ✧<br>Admin access only</div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

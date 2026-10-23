@@ -1,0 +1,149 @@
+```html
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | Yvanna's Diamond Shop</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf6ff;
+            margin: 0;
+            padding: 30px 15px;
+            color: #29445e;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px #b8d9ef;
+        }
+
+        h1 {
+            text-align: center;
+            color: #3999d6;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #71869a;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            border: 1px solid #b8dff5;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #65b9ed;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .status {
+            margin-top: 25px;
+            padding: 18px;
+            background: #f0f9ff;
+            border-radius: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .status p {
+            padding-bottom: 10px;
+            border-bottom: 1px solid #d8eaf5;
+        }
+
+        .error {
+            color: #d94358;
+            text-align: center;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #3999d6;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>💎 Track Your Order</h1>
+        <p class="subtitle">Yvanna's Diamond Shop</p>
+
+        <form method="POST" action="{{ url_for('track_order') }}">
+            <label for="order_id">Order ID ထည့်ပါ</label>
+
+            <input
+                type="number"
+                id="order_id"
+                name="order_id"
+                min="1"
+                placeholder="ဥပမာ - 1"
+                required
+            >
+
+            <button type="submit">Check Status ♡</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if order %}
+        <div class="status">
+            <h3>📦 Order Details</h3>
+
+            <p>
+                <strong>Order ID:</strong>
+                {{ order["id"] }}
+            </p>
+
+            <p>
+                <strong>Package Name:</strong>
+                {{ order["package_name"] }}
+            </p>
+
+            <p>
+                <strong>Amount:</strong>
+                {{ order["amount"] }} MMK
+            </p>
+
+            <p>
+                <strong>Order Status:</strong>
+                {{ order["status"] }}
+            </p>
+
+            <p>
+                <strong>Payment Status:</strong>
+                {{ order["payment_status"] }}
+            </p>
+        </div>
+        {% endif %}
+
+        <a class="back" href="/">
+    ← Back to Shop
+</a>
+        </a>
+    </div>
+</body>
+</html>
+```

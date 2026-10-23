@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yvanna's Diamond Shop | Admin</title>
+    <style>
+        :root {
+            --bg: #f1f7ff;
+            --panel: #ffffff;
+            --panel-soft: #f8fbff;
+            --border: #dce9fb;
+            --text: #253552;
+            --muted: #7183a2;
+            --blue: #6c9fff;
+            --blue-dark: #467ce0;
+            --lavender: #a69bff;
+            --green: #208a70;
+            --yellow: #a86b09;
+            --red: #c94b64;
+            --shadow: 0 12px 34px rgba(89, 126, 183, .10);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 8% 0%, rgba(185, 215, 255, .55), transparent 28rem),
+                radial-gradient(circle at 95% 8%, rgba(220, 211, 255, .50), transparent 25rem),
+                var(--bg);
+        }
+        button, input, select { font: inherit; }
+        button { cursor: pointer; }
+        .container { max-width: 1500px; margin: 0 auto; }
+        .topbar {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 18px; margin-bottom: 28px;
+        }
+        .brand { display: flex; align-items: center; gap: 14px; }
+        .logo {
+            display: grid; place-items: center; width: 58px; height: 58px;
+            border-radius: 19px; font-size: 28px;
+            background: linear-gradient(135deg, #d9ebff, #e8e2ff);
+            box-shadow: 0 8px 18px rgba(108, 159, 255, .20);
+        }
+        h1, h2, h3, p { margin-top: 0; }
+        h1 { margin-bottom: 5px; font-size: clamp(21px, 3vw, 29px); }
+        .subtitle { margin: 0; color: var(--muted); font-size: 13px; }
+        .topbar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .demo-badge {
+            padding: 10px 14px; border: 1px solid #c7e9df; border-radius: 999px;
+            background: #eafaf5; color: var(--green); font-size: 12px; font-weight: 800;
+        }
+        .logout-btn, .btn {
+            border: 0; border-radius: 12px; padding: 11px 16px; font-weight: 750;
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+        .logout-btn { color: #fff; background: #8295b5; }
+        .btn-primary { color: #fff; background: linear-gradient(135deg, var(--blue), var(--blue-dark)); }
+        .logout-btn:hover, .btn:hover { transform: translateY(-1px); box-shadow: 0 7px 16px rgba(76, 121, 199, .20); }
+        .section-heading { margin: 28px 0 16px; }
+        .eyebrow { color: var(--blue-dark); font-size: 11px; font-weight: 900; letter-spacing: 1.5px; }
+        .page-title { margin: 7px 0 6px; font-size: 24px; }
+        .description { margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+        .stats {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px; margin: 22px 0 26px;
+        }
+        .stat-card {
+            position: relative; overflow: hidden; padding: 22px;
+            border: 1px solid var(--border); border-radius: 21px;
+            background: rgba(255,255,255,.92); box-shadow: var(--shadow);
+        }
+        .stat-card::after {
+            content: ""; position: absolute; right: -18px; top: -25px;
+            width: 90px; height: 90px; border-radius: 50%; background: #edf4ff;
+        }
+        .stat-label { position: relative; z-index: 1; color: var(--muted); font-size: 13px; }
+        .stat-value { position: relative; z-index: 1; margin: 12px 0 0; font-size: 31px; font-weight: 850; }
+        .blue { color: var(--blue-dark); } .green { color: var(--green); } .yellow { color: var(--yellow); }
+        .panel {
+            overflow: hidden; margin-bottom: 24px; border: 1px solid var(--border);
+            border-radius: 21px; background: var(--panel); box-shadow: var(--shadow);
+        }
+        .panel-header {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 14px; padding: 20px 22px;
+            border-bottom: 1px solid var(--border); background: linear-gradient(120deg, #fff, #f7faff);
+        }
+        .panel-header h2 { margin: 0; font-size: 18px; }
+        .panel-subtitle { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+        .tools { display: flex; flex-wrap: wrap; gap: 10px; }
+        input, select {
+            min-height: 40px; min-width: 0; padding: 10px 12px;
+            border: 1px solid #d5e2f5; border-radius: 11px; outline: none;
+            color: var(--text); background: #fff;
+        }
+        input:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(108,159,255,.15); }
+        .search-input { width: 260px; }
+        .table-wrap { width: 100%; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+        th { padding: 14px 15px; background: #f0f6ff; color: #627799; font-size: 11px; letter-spacing: .45px; text-transform: uppercase; }
+        td { padding: 14px 15px; border-bottom: 1px solid #edf2fa; font-size: 13px; vertical-align: middle; }
+        tbody tr:hover { background: #f8fbff; }
+        tbody tr:last-child td { border-bottom: 0; }
+        .order-id { color: var(--blue-dark); font-weight: 850; }
+        .status { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 850; }
+        .pending { color: #986309; background: #fff4d9; }
+        .success { color: #18785f; background: #ddf8ef; }
+        .other { color: #7754b4; background: #f0e9ff; }
+        .small-btn { border: 0; border-radius: 9px; padding: 9px 12px; color: #fff; background: var(--blue-dark); font-weight: 750; }
+        .package-input { width: 180px; }
+        .number-input { width: 110px; }
+        .price-input { width: 130px; }
+        .payment-proof { display: inline-block; }
+        .payment-proof img { display: block; width: 84px; max-height: 100px; object-fit: contain; padding: 4px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+        .no-proof { color: var(--muted); font-size: 12px; }
+        .empty { padding: 32px; text-align: center; color: var(--muted); }
+        .footer-note { margin: 18px 0 8px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+        
+        @media (max-width: 760px) {
+            body { padding: 14px; }
+            .stats { grid-template-columns: 1fr; gap: 11px; }
+            .stat-card { padding: 18px; }
+            .panel-header { align-items: stretch; padding: 17px; }
+            .tools { width: 100%; }
+            .search-input, .tools select { width: 100%; }
+            .brand { align-items: flex-start; }
+            .logo { width: 48px; height: 48px; border-radius: 15px; }
+        }
+
+/* Miku Anime Hero */
+.admin-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 230px;
+    margin: 0 0 26px;
+    padding: 26px 32px;
+    overflow: hidden;
+    border: 1px solid #c4e7ff;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 85% 40%,
+            rgba(113, 211, 255, .45), transparent 35%),
+        linear-gradient(120deg, #ffffff, #e1f5ff 60%, #e8e7ff);
+    box-shadow: 0 14px 35px rgba(78, 145, 207, .15);
+}
+
+.admin-hero-text {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.admin-hero-label {
+    color: #467ce0;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.admin-hero-text h2 {
+    margin: 12px 0;
+    color: #2867b5;
+    font-size: clamp(22px, 3vw, 34px);
+}
+
+.admin-hero-text p {
+    margin-bottom: 18px;
+    color: #617b9c;
+    line-height: 1.6;
+}
+
+.admin-hero-badge {
+    display: inline-block;
+    padding: 9px 13px;
+    border: 1px solid #b9ddff;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .8);
+    color: #467ce0;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.admin-hero-art {
+    flex: 0 0 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.admin-hero-image {
+    display: block;
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 20px;
+    filter: drop-shadow(0 8px 18px rgba(71, 160, 231, .28));
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .admin-hero {
+        gap: 8px;
+        min-height: 165px;
+        padding: 18px 14px;
+        border-radius: 18px;
+    }
+
+    .admin-hero-text h2 {
+        font-size: 19px;
+        line-height: 1.35;
+    }
+
+    .admin-hero-text p {
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    .admin-hero-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .admin-hero-badge {
+        padding: 7px 9px;
+        font-size: 9px;
+    }
+
+    .admin-hero-art {
+        flex-basis: 105px;
+    }
+
+    .admin-hero-image {
+        width: 105px;
+        height: 135px;
+        border-radius: 14px;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+
+     
+    
+</head>
+
+<body>
+<div class="container">
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo">💎</div>
+            <div>
+                <h1>Yvanna's Diamond Shop</h1>
+                <p class="subtitle">Admin Control Panel · Magical Shop Management</p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span class="demo-badge">● DEMO MODE</span>
+            <form method="POST" action="{{ url_for('admin_logout') }}">
+                <button type="submit" class="logout-btn">Logout ↗</button>
+            </form>
+        </div>
+    </header>
+
+    
+
+    <!-- Miku Anime Hero Section -->
+    <section class="admin-hero">
+        <div class="admin-hero-text">
+            <span class="admin-hero-label">WELCOME TO</span>
+            <h2>Yvanna's Diamond Shop 💎</h2>
+            <p>Manage your shop with a little magic!</p>
+            <span class="admin-hero-badge">✨ ADMIN CONTROL PANEL</span>
+        </div>
+
+        <div class="admin-hero-art">
+            <img
+                src="{{ url_for('static', filename='images/miku2.png') }}"
+                alt="Miku Anime Girl"
+                class="admin-hero-image"
+            >
+        </div>
+    </section>
+
+    
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>💎 Diamond Package Management</h2>
+                <p class="panel-subtitle">Package name, diamond quantity နဲ့ ဈေးနှုန်းကို ပြင်ဆင်ရန်</p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Package Name</th>
+                        <th>Diamonds</th>
+                        <th>Price (MMK)</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for package in packages %}
+                    <tr>
+                        <form method="POST" action="{{ url_for('edit_package', package_id=package['id']) }}">
+                            <td>{{ package['id'] }}</td>
+                            <td><input class="package-input" type="text" name="name" value="{{ package['name'] }}" required></td>
+                            <td><input class="number-input" type="number" name="diamonds" value="{{ package['diamonds'] }}" min="0" step="1" required></td>
+                            <td><input class="price-input" type="number" name="price" value="{{ package['price'] }}" min="1" step="1" required></td>
+                            <td><button class="small-btn" type="submit">Save Changes</button></td>
+                        </form>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="5" class="empty">💎 Package မရှိသေးပါ။</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="section-heading">
+        <span class="eyebrow">SHOP ACTIVITY ✨</span>
+        <h2 class="page-title">Dashboard Overview</h2>
+        <p class="description">Order များကို ကြည့်ရှုစစ်ဆေးရန်၊ ရှာဖွေရန်နှင့် အခြေအနေပြောင်းရန်။</p>
+    </div>
+
+    {% set ns = namespace(pending=0, paid=0) %}
+    {% for order in orders %}
+        {% if (order["status"] or "")|upper == "PENDING" %}
+            {% set ns.pending = ns.pending + 1 %}
+        {% endif %}
+        {% if (order["payment_status"] or "")|upper == "DEMO_SUCCESS" %}
+            {% set ns.paid = ns.paid + 1 %}
+        {% endif %}
+    {% endfor %}
+
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-label">စုစုပေါင်း Orders 📦</div>
+            <p class="stat-value blue">{{ orders|length }}</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Pending Orders ⏳</div>
+            <p class="stat-value yellow">{{ ns.pending }}</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Demo Success Status 🩵</div>
+            <p class="stat-value green">{{ ns.paid }}</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>📋 Order Management</h2>
+                <p class="panel-subtitle">Order ID / Player ID နဲ့ ရှာနိုင်ပါတယ်</p>
+            </div>
+            <div class="tools">
+                <input class="search-input" type="search" id="searchInput" placeholder="Order ID / Player ID ရှာရန်..." aria-label="Search orders">
+                <select id="statusFilter" aria-label="Filter by order status">
+                    <option value="">Order Status အားလုံး</option>
+                    <option value="PENDING">PENDING</option>
+                    <option value="COMPLETED">COMPLETED</option>
+                    <option value="CANCELLED">CANCELLED</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table id="ordersTable">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Player ID</th>
+                        <th>Server ID</th>
+                        <th>Package</th>
+                        <th>Amount (MMK)</th>
+                        <th>Order Status</th>
+                        <th>Payment Method</th>
+                        <th>Action</th>
+                        <th>Payment Status</th>
+                        <th>Payment Screenshot</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td class="order-id">#{{ order["id"] }}</td>
+                        <td>{{ order["user_id"] }}</td>
+                        <td>{{ order["server_id"] }}</td>
+                        <td>
+                            {% set ns = namespace(name="Package #" ~ order["package_id"]) %}
+                            {% for p in packages %}
+                                {% if p["id"] == order["package_id"] %}
+                                    {% set ns.name = p["name"] %}
+                                {% endif %}
+                            {% endfor %}
+                            {{ ns.name }}
+                        </td>
+                        <td>{{ "{:,.0f}".format(order["amount"]|float) }} Ks</td>
+                        <td>
+                            {% set order_status = (order["status"] or "PENDING")|upper %}
+                            <span class="status {% if order_status == 'PENDING' %}pending{% elif order_status == 'COMPLETED' %}success{% else %}other{% endif %}">
+                                {{ order_status }}
+                            </span>
+                        </td>
+                        <td>{{ order["payment_method"] or "မရွေးထား" }}</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('update_order_status', order_id=order['id']) }}" class="tools">
+                                <select name="status" aria-label="Choose order status">
+                                    <option value="PENDING" {% if (order["status"] or "")|upper == "PENDING" %}selected{% endif %}>PENDING</option>
+                                    <option value="COMPLETED" {% if (order["status"] or "")|upper == "COMPLETED" %}selected{% endif %}>COMPLETED</option>
+                                    <option value="CANCELLED" {% if (order["status"] or "")|upper == "CANCELLED" %}selected{% endif %}>CANCELLED</option>
+                                </select>
+                                <button class="small-btn" type="submit">Update</button>
+                            </form>
+                        </td>
+                        <td>
+                            {% set payment_status = (order["payment_status"] or "DEMO_PENDING")|upper %}
+                            <span class="status {% if payment_status == 'DEMO_SUCCESS' %}success{% elif payment_status == 'DEMO_PENDING' %}pending{% else %}other{% endif %}">
+                                {{ payment_status }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if order["payment_proof"] %}
+                                <a class="payment-proof"
+                                   href="{{ url_for('static', filename=order['payment_proof']) }}"
+                                   target="_blank" rel="noopener noreferrer">
+                                    <img src="{{ url_for('static', filename=order['payment_proof']) }}" alt="Payment Screenshot">
+                                </a>
+                            {% else %}
+                                <span class="no-proof">Screenshot မတင်ရသေးပါ</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="10" class="empty">💎 Order မရှိသေးပါ။</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <p class="footer-note">
+        ⚠️ သတိပြုရန် — ဤ Website သည် Demo Project ဖြစ်သည်။ DEMO_SUCCESS သည် Demo status သာဖြစ်ပြီး တကယ့်ငွေလွှဲမှု အောင်မြင်ကြောင်း အတည်ပြုခြင်း မဟုတ်ပါ။
+    </p>
+</div>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+    const tableRows = document.querySelectorAll("#ordersTable tbody tr");
+
+    function filterOrders() {
+        const query = searchInput.value.toLowerCase().trim();
+        const status = statusFilter.value.toUpperCase();
+
+        tableRows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            const matchesSearch = text.includes(query);
+            const statusCell = row.cells[5];
+            const orderStatus = statusCell ? statusCell.innerText.trim().toUpperCase() : "";
+            const matchesStatus = !status || orderStatus === status;
+            row.style.display = matchesSearch && matchesStatus ? "" : "none";
+        });
+    }
+
+    searchInput.addEventListener("input", filterOrders);
+    statusFilter.addEventListener("change", filterOrders);
+</script>
+</body>
+</html>

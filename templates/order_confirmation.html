@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5fa;
+            padding: 20px;
+            color: #222;
+        }
+
+        .card {
+            max-width: 480px;
+            margin: 40px auto;
+            padding: 24px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px #0001;
+        }
+
+        h1 {
+            color: #1769ff;
+            text-align: center;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .label {
+            color: #666;
+        }
+
+        .value {
+            font-weight: bold;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .note {
+            margin-top: 20px;
+            padding: 12px;
+            background: #fff4d6;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        a {
+            display: block;
+            margin-top: 20px;
+            padding: 12px;
+            text-align: center;
+            background: #1769ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Order Submitted!</h1>
+
+        <div class="item">
+            <span class="label">Order ID</span>
+            <span class="value">#{{ order["id"] }}</span>
+        </div>
+
+        <div class="item">
+            <span class="label">Player ID</span>
+            <span class="value">{{ order["user_id"] }}</span>
+        </div>
+
+        <div class="item">
+            <span class="label">Server ID</span>
+            <span class="value">{{ order["server_id"] }}</span>
+        </div>
+
+        <div class="item">
+            <span class="label">Package</span>
+            <span class="value">
+                {{ order["package_name"] or "Package" }}
+            </span>
+        </div>
+
+        <div class="item">
+            <span class="label">Amount</span>
+            <span class="value">
+                {{ "{:,.0f}".format(order["amount"]) }} MMK
+            </span>
+        </div>
+
+        <div class="item">
+            <span class="label">Order Status</span>
+            <span class="value">{{ order["status"] }}</span>
+        </div>
+
+        <div class="item">
+            <span class="label">Payment Method</span>
+            <span class="value">
+                {{ order["payment_method"] }}
+            </span>
+        </div>
+
+        <div class="item">
+            <span class="label">Payment Status</span>
+            <span class="value">
+                {{ order["payment_status"] }}
+            </span>
+        </div>
+
+        <div class="note">
+            Demo Payment သာဖြစ်ပါတယ်။ Payment ကို စစ်ဆေးပြီး
+            Admin က အတည်ပြုမှ Order ပြီးဆုံးပါမယ်။
+        </div>
+
+        <a href="/">Back to Shop</a>
+    </div>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order အောင်မြင်ပါပြီ</title>
+</head>
+<body style="font-family: Arial; text-align: center; padding: 30px;">
+
+    <h2>Order တင်ပြီးပါပြီ။</h2>
+    <p>Order ID: {{ order["id"] }}</p>
+    <p>Order အခြေအနေ: {{ order["status"] }}</p>
+    <p>ငွေပေးချေမှုအခြေအနေ: {{ order["payment_status"] }}</p>
+
+    <h3>Payment Method</h3>
+    <p>{{ order["payment_method"] }}</p>
+
+    {% if order["payment_method"] == "Demo KBZPay" %}
+        <h3>KBZPay Demo QR</h3>
+        <img src="{{ url_for('static', filename='images/kbzpay_qr.png.jpg') }}"
+             alt="KBZPay QR" style="width:220px; max-width:100%;">
+    {% elif order["payment_method"] == "Demo WavePay" %}
+        <h3>WavePay Demo QR</h3>
+        <img src="{{ url_for('static', filename='images/wavepay_qr.png.jpg') }}"
+             alt="WavePay QR" style="width:220px; max-width:100%;">
+    {% endif %}
+
+    <p>ဤသည် Demo Payment သာဖြစ်ပါသည်။ အမှန်တကယ်ငွေပေးချေမှု မလုပ်ပါနှင့်။</p>
+    <a href="/">ပင်မစာမျက်နှာသို့ ပြန်သွားရန်</a>
+
+</body>
+</html>
